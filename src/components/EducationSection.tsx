@@ -79,26 +79,26 @@ export default function EducationSection() {
       viewport={{ once: true, amount: 0.3 }}
       transition={{ duration: 0.7, ease: "easeOut" }}
     >
-      <h2 className="text-3xl font-bold text-purple-700 dark:text-purple-300 text-center mb-2">Education & Credentials</h2>
-      <p className="text-base text-purple-500 mb-10 text-center">My academic journey and achievements</p>
+      <h2 className="text-3xl font-bold text-purple-700 dark:text-purple-300 text-center mb-2">{"Education & Credentials"}</h2>
+      <p className="text-base text-purple-500 mb-10 text-center">{"My academic journey and achievements"}</p>
   <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {/* Education Card */}
         <div className="bg-white dark:bg-purple-950 rounded-2xl shadow-lg p-6 flex flex-col gap-2 border-t-4 border-purple-400 dark:border-purple-600">
           <div className="flex items-center gap-2 mb-2">
             <FaUniversity className="text-purple-500 text-2xl" />
-            <h3 className="text-xl font-semibold text-purple-700 dark:text-purple-300">Education</h3>
+            <h3 className="text-xl font-semibold text-purple-700 dark:text-purple-300">{"Education"}</h3>
           </div>
           <div className="text-base font-medium">{education.degree}</div>
           <div className="text-sm text-gray-700 dark:text-gray-300">{education.university}</div>
-          <div className="text-sm text-gray-700 dark:text-gray-300">Duration: {education.duration}</div>
-          <div className="text-sm text-gray-700 dark:text-gray-300">Passing Date: {education.passingDate}</div>
-          <div className="text-sm text-gray-700 dark:text-gray-300">CGPA: {education.cgpa}</div>
+          <div className="text-sm text-gray-700 dark:text-gray-300">{"Duration: "}{education.duration}</div>
+          <div className="text-sm text-gray-700 dark:text-gray-300">{"Passing Date: "}{education.passingDate}</div>
+          <div className="text-sm text-gray-700 dark:text-gray-300">{"CGPA: "}{education.cgpa}</div>
         </div>
         {/* Certifications Card */}
         <div className="bg-white dark:bg-purple-950 rounded-2xl shadow-lg p-6 flex flex-col gap-2 border-t-4 border-purple-400 dark:border-purple-600">
           <div className="flex items-center gap-2 mb-2">
             <FaCertificate className="text-purple-500 text-2xl" />
-            <h3 className="text-xl font-semibold text-purple-700 dark:text-purple-300">Certifications</h3>
+            <h3 className="text-xl font-semibold text-purple-700 dark:text-purple-300">{"Certifications"}</h3>
           </div>
           {certifications.map((cert, idx) => (
             <div key={cert.title} className="mb-3 flex">
@@ -116,7 +116,7 @@ export default function EducationSection() {
         <div className="bg-white dark:bg-purple-950 rounded-2xl shadow-lg p-6 flex flex-col gap-2 border-t-4 border-purple-400 dark:border-purple-600">
           <div className="flex items-center gap-2 mb-2">
             <FaChalkboardTeacher className="text-purple-500 text-2xl" />
-            <h3 className="text-xl font-semibold text-purple-700 dark:text-purple-300">Trainings</h3>
+            <h3 className="text-xl font-semibold text-purple-700 dark:text-purple-300">{"Trainings"}</h3>
           </div>
           {trainings.map((train, idx) => (
             <div key={train.title} className="mb-3 flex">
@@ -124,8 +124,8 @@ export default function EducationSection() {
               <div className="flex-1">
                 <div className="font-medium">{train.title}</div>
                 <div className="text-sm text-gray-700 dark:text-gray-300">{train.institute}</div>
-                <div className="text-sm text-gray-700 dark:text-gray-300">Location: {train.location}</div>
-                <div className="text-sm text-gray-700 dark:text-gray-300">Duration: {train.duration}</div>
+                <div className="text-sm text-gray-700 dark:text-gray-300">{"Location: "}{train.location}</div>
+                <div className="text-sm text-gray-700 dark:text-gray-300">{"Duration: "}{train.duration}</div>
               </div>
             </div>
           ))}
@@ -134,7 +134,7 @@ export default function EducationSection() {
         <div className="bg-white dark:bg-purple-950 rounded-2xl shadow-lg p-6 flex flex-col gap-2 border-t-4 border-purple-400 dark:border-purple-600">
           <div className="flex items-center gap-2 mb-2">
             <FaLanguage className="text-purple-500 text-2xl" />
-            <h3 className="text-xl font-semibold text-purple-700 dark:text-purple-300">Languages</h3>
+            <h3 className="text-xl font-semibold text-purple-700 dark:text-purple-300">{"Languages"}</h3>
           </div>
               <div className="flex flex-col gap-4">
                 {languages.map(lang => {

@@ -2,13 +2,13 @@ import React from "react";
 import { motion } from "framer-motion";
 import { FaCode, FaGlobe, FaDatabase, FaTools } from "react-icons/fa";
 
-const getLevelLabel = (level: number) => {
-  if (level >= 90) return "Expert";
-  if (level >= 80) return "Advanced";
-  if (level >= 70) return "Proficient";
-  if (level >= 60) return "Intermediate";
-  return "Beginner";
-};
+// const getLevelLabel = (level: number) => {
+//   if (level >= 90) return "Expert";
+//   if (level >= 80) return "Advanced";
+//   if (level >= 70) return "Proficient";
+//   if (level >= 60) return "Intermediate";
+//   return "Beginner";
+// };
 
 // CV skill levels: S = Team Lead/Managerial, A = Professional, B = Highly confident, C = Personal/Academic, D = Theoretical
 const cvLevelMap: Record<string, { label: string; percent: number }> = {
@@ -73,8 +73,8 @@ export default function SkillsSection() {
       viewport={{ once: true, amount: 0.3 }}
       transition={{ duration: 0.7, ease: "easeOut" }}
     >
-      <h1 className="text-3xl font-bold text-purple-700 dark:text-purple-300 text-center mb-2">Skills</h1>
-      <p className="text-base text-purple-500 mb-10 text-center">My technical strengths</p>
+      <h1 className="text-3xl font-bold text-purple-700 dark:text-purple-300 text-center mb-2">{"Skills"}</h1>
+      <p className="text-base text-purple-500 mb-10 text-center">{"My technical strengths"}</p>
   <div className="flex flex-col md:flex-row justify-center items-stretch max-w-7xl mx-auto gap-8 md:gap-12">
         {skillCategories.map((category) => (
           <div

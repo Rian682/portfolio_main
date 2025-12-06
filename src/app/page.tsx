@@ -1,4 +1,4 @@
-"use client"
+"use client";
 import React, { useRef } from "react";
 import { motion } from "framer-motion";
 import AboutSection from "../components/AboutSection";
@@ -13,19 +13,19 @@ const sections = [
   { id: "projects", label: "Projects" },
   { id: "education", label: "Education" },
   { id: "contact", label: "Contact" },
-];
+] as const;
 
 export default function Home() {
-  const sectionRefs: Record<string, React.RefObject<HTMLDivElement | null>> = sections.reduce(
-    (acc, section) => {
-      acc[section.id] = useRef<HTMLDivElement>(null);
-      return acc;
-    },
-    {} as Record<string, React.RefObject<HTMLDivElement | null>>
-  );
+  // store DOM nodes keyed by section id
+  const sectionRefs = useRef<Record<string, HTMLDivElement | null>>({});
+
+  // typed callback ref factory so TS knows the signature matches a React ref callback
+  const setSectionRef = (id: string): React.RefCallback<HTMLDivElement> => (el) => {
+    sectionRefs.current[id] = el;
+  };
 
   const scrollToSection = (id: string) => {
-    sectionRefs[id]?.current?.scrollIntoView({ behavior: "smooth" });
+    sectionRefs.current[id]?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
@@ -51,7 +51,7 @@ export default function Home() {
 
       {/* Sections */}
       <motion.div
-        ref={sectionRefs["about"]}
+        ref={setSectionRef("about")}
         className="scroll-mt-24"
         initial={{ opacity: 0, y: 60 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -60,8 +60,9 @@ export default function Home() {
       >
         <AboutSection />
       </motion.div>
+
       <motion.div
-        ref={sectionRefs["skills"]}
+        ref={setSectionRef("skills")}
         className="scroll-mt-24"
         initial={{ opacity: 0, y: 60 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -70,8 +71,9 @@ export default function Home() {
       >
         <SkillsSection />
       </motion.div>
+
       <motion.div
-        ref={sectionRefs["projects"]}
+        ref={setSectionRef("projects")}
         className="scroll-mt-24"
         initial={{ opacity: 0, y: 60 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -80,8 +82,9 @@ export default function Home() {
       >
         <ProjectsSection />
       </motion.div>
+
       <motion.div
-        ref={sectionRefs["education"]}
+        ref={setSectionRef("education")}
         className="scroll-mt-24"
         initial={{ opacity: 0, y: 60 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -90,8 +93,9 @@ export default function Home() {
       >
         <EducationSection />
       </motion.div>
+
       <motion.div
-        ref={sectionRefs["contact"]}
+        ref={setSectionRef("contact")}
         className="scroll-mt-24"
         initial={{ opacity: 0, y: 60 }}
         whileInView={{ opacity: 1, y: 0 }}

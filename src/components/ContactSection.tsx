@@ -24,12 +24,12 @@ export default function ContactSection() {
       viewport={{ once: true, amount: 0.3 }}
       transition={{ duration: 0.7, ease: "easeOut" }}
     >
-      <h2 className="text-2xl font-bold text-purple-700 dark:text-purple-300 mb-4 text-center">Contact</h2>
+      <h2 className="text-2xl font-bold text-purple-700 dark:text-purple-300 mb-4 text-center">{"Contact"}</h2>
       <form className="flex flex-col gap-4 max-w-md mx-auto" onSubmit={handleSubmit}>
         <input ref={nameRef} type="text" placeholder="Your Name" className="border border-purple-300 dark:border-purple-700 rounded px-3 py-2" required />
         <input ref={emailRef} type="email" placeholder="Your Email" className="border border-purple-300 dark:border-purple-700 rounded px-3 py-2" required />
         <textarea ref={messageRef} placeholder="Your Message" className="border border-purple-300 dark:border-purple-700 rounded px-3 py-2" rows={4} required />
-        <button type="submit" className="bg-purple-700 text-white rounded px-4 py-2 font-semibold hover:bg-purple-800">Send Message</button>
+        <button type="submit" className="bg-purple-700 text-white rounded px-4 py-2 font-semibold hover:bg-purple-800">{"Send Message"}</button>
       </form>
     </motion.section>
   );

@@ -67,8 +67,8 @@ export default function ProjectsSection() {
       viewport={{ once: true, amount: 0.3 }}
       transition={{ duration: 0.7, ease: "easeOut" }}
     >
-      <h2 className="text-3xl font-bold text-purple-700 dark:text-purple-300 text-center mb-2">Projects</h2>
-      <p className="text-base text-purple-500 mb-10 text-center">Some things I've built</p>
+      <h2 className="text-3xl font-bold text-purple-700 dark:text-purple-300 text-center mb-2">{"Projects"}</h2>
+      <p className="text-base text-purple-500 mb-10 text-center">{"Some things I've built"}</p>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
         {projects.map((project) => (
           <div key={project.title} className="bg-gradient-to-br from-purple-900/80 to-purple-700/80 text-white rounded-2xl shadow-2xl p-8 flex flex-col justify-between relative">
@@ -98,12 +98,12 @@ export default function ProjectsSection() {
             <div className="flex gap-4 mt-auto">
               {project.live && (
                 <a href={project.live} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg font-semibold text-sm transition">
-                  <FaExternalLinkAlt /> View Project
+                  <FaExternalLinkAlt /> {"View Project"}
                 </a>
               )}
               {project.source && (
                 <a href={project.source} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 bg-gray-200 hover:bg-gray-300 text-gray-900 px-4 py-2 rounded-lg font-semibold text-sm transition">
-                  <FaGithub /> Source Code
+                  <FaGithub /> {"Source Code"}
                 </a>
               )}
             </div>
