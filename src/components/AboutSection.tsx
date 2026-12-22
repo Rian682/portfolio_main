@@ -1,7 +1,8 @@
 import React from "react";
 import { motion } from "framer-motion";
 
-import { FaEnvelope, FaGithub, FaMapMarkerAlt, FaDownload } from "react-icons/fa";
+import { FaEnvelope, FaGithub, FaMapMarkerAlt, FaDownload, FaPhone, FaLinkedin } from "react-icons/fa";
+import { SiLeetcode } from "react-icons/si";
 
 export default function AboutSection() {
   return (
@@ -15,10 +16,10 @@ export default function AboutSection() {
       {/* Left: Name, subtitle, description */}
       <div className="flex-1 flex flex-col justify-center items-center">
         <h1 className="text-5xl sm:text-7xl font-extrabold text-center text-purple-400 mb-4">{"Md Oliul Islam Rian"}</h1>
-        <h2 className="text-2xl sm:text-3xl font-semibold text-purple-600 mb-4 text-center">{"Python Developer"}</h2>
-        <p className="text-base text-purple-500 mb-2 text-center">{"A quick intro about me"}</p>
-        <p className="text-lg sm:text-xl text-gray-300 mb-8 max-w-2xl text-center">
-          {"I am a dedicated Python developer with hands-on experience in building diverse projects. I am a quick learner who adapts easily to new tools and technologies. With strong analysis and synthesis skills, I strive to deliver solutions that exceed expectations."}
+        <h2 className="text-2xl sm:text-3xl font-semibold text-purple-600 mb-4 text-center">{"Full-stack Developer"}</h2>
+        <p className="text-base text-purple-500 mb-2 text-center">{"Django, Flask, and Next.js"}</p>
+        <p className="text-lg sm:text-xl text-gray-700 dark:text-gray-300 mb-8 max-w-2xl text-center">
+          {"I'm a Full-stack Developer specializing in Django and Flask, with hands-on experience in modern frontend technologies like Next.js. Proven track record of delivering real-world applications, from scalable RESTful APIs to responsive user-facing features and automated data processing. Committed to clean, maintainable code and efficient end-to-end technical solutions."}
         </p>
       </div>
       {/* Right: Contact card and actions */}
@@ -29,8 +30,20 @@ export default function AboutSection() {
             <span>{"oliulam03@gmail.com"}</span>
           </div>
           <div className="flex items-center gap-3 text-gray-700">
+            <FaPhone className="text-xl text-purple-600" />
+            <a href="tel:+8801521734130" className="hover:underline">{"+8801521734130"}</a>
+          </div>
+          <div className="flex items-center gap-3 text-gray-700">
             <FaGithub className="text-xl text-purple-600" />
             <a href="https://github.com/Rian682" target="_blank" rel="noopener noreferrer" className="hover:underline">{"github.com/Rian682"}</a>
+          </div>
+          <div className="flex items-center gap-3 text-gray-700">
+            <FaLinkedin className="text-xl text-purple-600" />
+            <a href="https://www.linkedin.com/in/md-oliul-islam-rian-2a8093291/" target="_blank" rel="noopener noreferrer" className="hover:underline">{"LinkedIn"}</a>
+          </div>
+          <div className="flex items-center gap-3 text-gray-700">
+            <SiLeetcode className="text-xl text-purple-600" />
+            <a href="https://leetcode.com/u/oliulam03/" target="_blank" rel="noopener noreferrer" className="hover:underline">{"LeetCode"}</a>
           </div>
           <div className="flex items-center gap-3 text-gray-700">
             <FaMapMarkerAlt className="text-xl text-purple-600" />
@@ -38,7 +51,7 @@ export default function AboutSection() {
           </div>
         </div>
         <div className="flex gap-4 w-full mt-2">
-          <a href="https://drive.google.com/uc?export=download&id=1hyqHmifjGuNZcqw70lkLXE-_WVLhxmgt" className="flex-1 flex items-center justify-center gap-2 bg-purple-600 hover:bg-purple-700 text-white px-4 py-3 rounded-lg font-semibold text-base transition">
+          <a href="/Md_Oliul_Islam_Rian.pdf" download className="flex-1 flex items-center justify-center gap-2 bg-purple-600 hover:bg-purple-700 text-white px-4 py-3 rounded-lg font-semibold text-base transition">
             <FaDownload /> {"Download Resume"}
           </a>
         </div>

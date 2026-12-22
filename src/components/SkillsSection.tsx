@@ -24,8 +24,8 @@ const skillCategories = [
     title: "Programming Language",
     icon: <FaCode className="text-purple-500 text-3xl mr-2" />,
     skills: [
-      { name: "Python", level: "B" },
-      { name: "JavaScript", level: "C" },
+      { name: "Python", level: "A" },
+      { name: "JavaScript", level: "A" },
       { name: "HTML5", level: "B" },
       { name: "CSS3", level: "B" }
     ]
@@ -34,11 +34,14 @@ const skillCategories = [
     title: "Web",
     icon: <FaGlobe className="text-purple-500 text-3xl mr-2" />,
     skills: [
+      { name: "Django (DRF)", level: "A" },
+      { name: "Next.js", level: "A" },
+      { name: "React", level: "A" },
+      { name: "RESTful", level: "A" },
+      { name: "Tailwind", level: "A" },
       { name: "Flask", level: "C" },
-      { name: "Django", level: "C" },
-      { name: "RESTful", level: "B" },
       { name: "Bootstrap", level: "B" },
-      { name: "Tailwind", level: "C" }
+      { name: "FastAPI", level: "D" }
     ]
   },
   {
@@ -56,6 +59,7 @@ const skillCategories = [
     skills: [
       { name: "Pandas", level: "B" },
       { name: "BeautifulSoup", level: "B" },
+      { name: "Requests", level: "B" },
       { name: "NumPy", level: "C" },
       { name: "Selenium", level: "B" },
       { name: "Matplotlib", level: "C" },
@@ -67,7 +71,7 @@ const skillCategories = [
 export default function SkillsSection() {
   return (
     <motion.section
-      className="max-w-4xl mx-auto py-18 px-4"
+      className="max-w-6xl mx-auto py-18 px-4"
       initial={{ opacity: 0, y: 60 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.3 }}
@@ -75,7 +79,7 @@ export default function SkillsSection() {
     >
       <h1 className="text-3xl font-bold text-purple-700 dark:text-purple-300 text-center mb-2">{"Skills"}</h1>
       <p className="text-base text-purple-500 mb-10 text-center">{"My technical strengths"}</p>
-  <div className="flex flex-col md:flex-row justify-center items-stretch max-w-7xl mx-auto gap-8 md:gap-12">
+  <div className="flex flex-col md:flex-row md:flex-wrap justify-center items-stretch max-w-7xl mx-auto gap-8 md:gap-12">
         {skillCategories.map((category) => (
           <div
             key={category.title}

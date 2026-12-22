@@ -5,8 +5,7 @@ import { FaUniversity, FaCertificate, FaChalkboardTeacher, FaLanguage } from "re
 const education = {
   degree: "BSc. in Electrical & Electronic Engineering (EEE)",
   university: "Mymensingh Engineering College",
-  duration: "5 years",
-  passingDate: "October 2025",
+  duration: "Jan 2020 – Oct 2025",
   cgpa: "2.83"
 };
 
@@ -20,54 +19,34 @@ const certifications = [
   {
     title: "Industrial Technology on Electrical Engineering & Instrumentation",
     institute: "Training Institute for Chemical Industries (TICI)",
-    date: "24.04.25 – 08.05.25",
+    date: "26.04.2025 – 08.05.2025",
     link: "https://drive.google.com/file/d/1xh7_VXChGLVHUVaHD1iyZgcfuods01Zv/view?usp=drive_link"
   }
 ];
 
 const trainings = [
   {
-    title: "Venturas Language Training Program",
+    title: "VENTURAS JP Academy (N5–N3)",
     location: "Online",
-    institute: "VENTURAS Ltd.",
-    duration: "June 2025-Present"
+    institute: "Venturas Ltd.",
+    duration: "May 2025 – June 2026"
   },
   {
-    title: "Analog Design, IC Mask Design, IC Physical Design",
-    location: "Online",
-    institute: "ULKASEMI Pvt. Limited",
-    duration: "7 days (duration)"
+    title: "100 Days of Code: The Complete Python Pro Bootcamp",
+    institute: "Udemy.com",
+    duration: "Jan 2022 – Jan 2024"
   },
   {
-    title: "Industrial Technology on Electrical Engineering & Instrumentation",
-    location: "TICI Polash, Narsingdi-1611",
-    institute: "Training Institute for Chemical Industries (TICI)",
-    duration: "24.04.25 – 08.05.25"
+    title: "Master the Coding Interview: Data Structures + Algorithms",
+    institute: "Udemy.com",
+    duration: "Mar 2024 – Aug 2024"
   }
 ];
 
-const languages = [
-  {
-    name: "Bengali",
-    reading: "Excellent",
-    writing: "Excellent",
-    listening: "Excellent",
-    speaking: "Excellent"
-  },
-  {
-    name: "English",
-    reading: "Excellent",
-    writing: "Excellent",
-    listening: "Good",
-    speaking: "Good"
-  },
-  {
-    name: "Japanese",
-    reading: "Beginner",
-    writing: "Beginner",
-    listening: "Beginner",
-    speaking: "Beginner"
-  }
+const languages: { name: string; label: string; percent?: number }[] = [
+  { name: "Bengali", label: "Native", percent: 100 },
+  { name: "English", label: "Fluent", percent: 100 },
+  { name: "Japanese", label: "N4", percent: 100 }
 ];
 
 export default function EducationSection() {
@@ -91,7 +70,6 @@ export default function EducationSection() {
           <div className="text-base font-medium">{education.degree}</div>
           <div className="text-sm text-gray-700 dark:text-gray-300">{education.university}</div>
           <div className="text-sm text-gray-700 dark:text-gray-300">{"Duration: "}{education.duration}</div>
-          <div className="text-sm text-gray-700 dark:text-gray-300">{"Passing Date: "}{education.passingDate}</div>
           <div className="text-sm text-gray-700 dark:text-gray-300">{"CGPA: "}{education.cgpa}</div>
         </div>
         {/* Certifications Card */}
@@ -124,7 +102,7 @@ export default function EducationSection() {
               <div className="flex-1">
                 <div className="font-medium">{train.title}</div>
                 <div className="text-sm text-gray-700 dark:text-gray-300">{train.institute}</div>
-                <div className="text-sm text-gray-700 dark:text-gray-300">{"Location: "}{train.location}</div>
+                {train.location && <div className="text-sm text-gray-700 dark:text-gray-300">{"Location: "}{train.location}</div>}
                 <div className="text-sm text-gray-700 dark:text-gray-300">{"Duration: "}{train.duration}</div>
               </div>
             </div>
@@ -137,44 +115,30 @@ export default function EducationSection() {
             <h3 className="text-xl font-semibold text-purple-700 dark:text-purple-300">{"Languages"}</h3>
           </div>
               <div className="flex flex-col gap-4">
-                {languages.map(lang => {
-                  // Calculate average proficiency
-                  const levels = [lang.reading, lang.writing, lang.listening, lang.speaking];
-                  const percent = Math.round(
-                    levels.reduce((acc, val) => {
-                      if (val === "Excellent") return acc + 100;
-                      if (val === "Good") return acc + 70;
-                      if (val === "Beginner") return acc + 40;
-                      return acc;
-                    }, 0) / levels.length
-                  );
-                  // Get label by highest proficiency
-                  let label = "Beginner";
-                  if (percent >= 90) label = "Excellent";
-                  else if (percent >= 70) label = "Good";
-                  else label = "Beginner";
-                  return (
+                {languages.map(lang => (
                     <div key={lang.name} className="mb-2">
                       <div className="font-medium mb-1 text-purple-700 dark:text-purple-300">{lang.name}</div>
-                      <div className="flex items-center gap-2">
-                        <div className="w-full h-3 bg-purple-100 dark:bg-purple-900 rounded-full overflow-hidden">
-                          <motion.div
-                            className="h-3 rounded-full bg-gradient-to-r from-purple-400 to-purple-700 dark:from-purple-600 dark:to-purple-400"
-                            initial={{ width: 0 }}
-                            whileInView={{ width: `${percent}%` }}
-                            viewport={{ once: true, amount: 0.7 }}
-                            transition={{ duration: 1, ease: "easeOut" }}
-                          />
+                      {lang.percent !== undefined ? (
+                        <div className="flex items-center gap-2">
+                          <div className="w-full h-3 bg-purple-100 dark:bg-purple-900 rounded-full overflow-hidden">
+                            <motion.div
+                              className="h-3 rounded-full bg-gradient-to-r from-purple-400 to-purple-700 dark:from-purple-600 dark:to-purple-400"
+                              initial={{ width: 0 }}
+                              whileInView={{ width: `${lang.percent}%` }}
+                              viewport={{ once: true, amount: 0.7 }}
+                              transition={{ duration: 1, ease: "easeOut" }}
+                            />
+                          </div>
+                          <span className="text-xs text-purple-500 dark:text-purple-400 font-semibold min-w-[60px] text-right">{lang.label}</span>
                         </div>
-                        <span className="text-xs text-purple-500 dark:text-purple-400 font-semibold lowercase min-w-[60px] text-right">{label}</span>
-                      </div>
+                      ) : (
+                        <span className="text-xs text-purple-500 dark:text-purple-400 font-semibold">{lang.label}</span>
+                      )}
                     </div>
-                  );
-                })}
+                ))}
               </div>
         </div>
       </div>
   </motion.section>
   );
 }
-                // ...existing code...

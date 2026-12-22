@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Rian's Portfolio",
-  description: "Md Oliul Islam Rian | Python Developer Portfolio",
+  title: "Md Oliul Islam Rian | Full-stack Developer",
+  description: "I'm a Full-stack Developer specializing in Django and Flask, with hands-on experience in modern frontend technologies like Next.js.",
   icons: {
     icon: "/favicon.ico"
   }
